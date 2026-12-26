@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>TFD Outfit Studio</title><link rel="icon" href="/app/icon.png"><link rel="stylesheet" href="/app/studio.css">
+<body class="first"><div id="first"><h1>TFD Outfit Studio</h1><p id="now">Starting…</p><div id="set" hidden></div><p id="bad" role="alert"></p><button class="b go" id="ok" hidden>Start</button></div>
+<script type="module">
+import { rows } from '/app/settings.js';
+const T = new URLSearchParams(location.search).get('t'), $ = s => document.querySelector(s), api = async (p, b) => { const r = await fetch(p, { method: b ? 'POST' : 'GET', headers: { 'X-Studio': T }, body: b && JSON.stringify(b) }), d = await r.json(); if (!r.ok) throw Error(d.error); return d; };
+const say = t => $('#bad').textContent = t; let open = false;
+const show = async () => { if (open) return; open = true; const s = await api('/settings'), k = n => $('#ok').disabled = !n.game; $('#set').hidden = $('#ok').hidden = false; rows($('#set'), s, { post: api, say, changed: k, only: true }); k(s); };
+$('#ok').onclick = async () => { say(''); open = false; $('#set').hidden = $('#ok').hidden = true; await api('/load', {}); };
+(async function look() { try { const s = await api('/start'); if (s.ready) return location.replace('/?t=' + encodeURIComponent(T)); $('#now').textContent = s.busy ? s.text : ''; if (!s.busy && s.error) { if (!open) say(s.error); await show(); } } catch { $('#now').textContent = 'The Studio was closed. Start it again.'; } setTimeout(look, 300); })();
+</script></html>

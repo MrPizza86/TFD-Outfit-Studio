@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>TFD Outfit Studio</title><link rel="icon" href="/app/icon.png"><link rel="stylesheet" href="/app/studio.css">
+<body class="empty">
+<aside id="left"><h1>TFD Outfit Studio <button class="link" id="settings">Settings</button></h1><div class="pad"><button class="b go" id="bring">Import outfit</button><select id="char" aria-label="Descendant"></select><input id="find" type="search" placeholder="Find" aria-label="Find an outfit"><div class="pair kind"><button class="b on" data-kind="body">Outfits</button><button class="b" data-kind="head">Hair &amp; hats</button></div></div><div id="grid"></div></aside>
+<main><canvas id="c"></canvas><svg id="rig"></svg><svg id="handles"></svg><div id="tip"></div><div id="ring"></div>
+<nav id="tools" aria-label="Tools"></nav>
+<div id="bar"><div id="opts"></div></div>
+<div id="look"><div class="pair"><button class="b on" data-mode="plain">Plain</button><button class="b" data-mode="tex">Textured</button></div><button class="b" id="wire" title="Shift+Z">Wireframe</button><button class="b on" id="around">Head</button><button class="b" id="floor">Floor</button></div>
+<div id="top"><b id="name"></b><small id="sub"></small></div>
+<div id="views"><button class="b" id="undo" title="Ctrl+Z">Undo</button><button class="b" id="redo" title="Ctrl+Y">Redo</button><span class="gap"></span><button class="b" data-v="0">Front</button><button class="b" data-v="3.1416">Back</button><button class="b" data-v="1.5708">Left</button><button class="b" data-v="-1.5708">Right</button><button class="b" id="focus" title=".">Zoom to piece</button><button class="b" id="whole" title="Home">Whole outfit</button><button class="b" id="keys" title="F1">Keys</button></div>
+<div id="start"><b>Pick an outfit</b><button class="b" id="keys2" title="F1">Keys</button></div><div id="msg" role="status"><span></span><button aria-label="Close message">×</button></div><div id="busy">Loading…</div></main>
+<aside id="right"><div id="tabs" role="tablist"><button role="tab" data-tab="edit" class="on">Edit</button><button role="tab" data-tab="body">Body</button><button role="tab" data-tab="bones">Bones</button><button role="tab" data-tab="pics">Textures</button><button role="tab" data-tab="game">Mods</button></div>
+<div class="tab" data-page="edit">
+<section><h2>Pieces <button class="link" id="solo">Only selected</button></h2><div id="pieces"></div>
+<div class="acts"><button class="b" id="p_name" title="F2">Rename</button><button class="b" id="p_copy" title="Shift+D">Duplicate</button><button class="b" id="p_mcopy">Mirror copy</button><button class="b" id="p_flip" title="Ctrl+M">Flip side</button><button class="b" id="p_merge" title="Ctrl+J">Merge</button><button class="b" id="p_parts">Split loose parts</button><button class="b bad" id="p_del" title="Del">Delete</button><button class="b" id="p_skin" hidden>Show hidden skin</button></div>
+<div class="line" id="bodybox"><select id="body_of" aria-label="Whose body"></select><button class="b" id="body_add">Add full body</button></div>
+<button class="link" id="nocol">Reset colors</button></section>
+<section><h2>Mask</h2><div class="acts three"><button class="b" data-mask="invert" title="Ctrl+I">Invert</button><button class="b" data-mask="grow">Grow</button><button class="b" data-mask="shrink">Shrink</button><button class="b" data-mask="soften">Soften</button><button class="b" data-mask="all">Mask all</button><button class="b" data-mask="clear" title="Alt+M">Clear</button></div><div class="acts one"><button class="b" id="m_split" title="P">Split off</button><button class="b bad" id="m_del">Delete masked</button></div></section>
+<section id="numbers" hidden><h2>Exact values <button class="link" id="n_center">Center</button></h2><div id="nums"></div><button class="b wide" id="n_go">Apply</button></section>
+<section><h2>Fit to the body</h2><label class="s">Inflate<input id="f_inf" type="range" min="-20" max="30" value="0" aria-label="Inflate the selected pieces"><output>0</output></label><label class="s">Gap<input id="f_gap" type="range" min="2" max="60" value="15" aria-label="Distance to the skin"><output></output></label><button class="b wide" id="f_fix">Fix clipping</button></section>
+</div>
+<div class="tab" data-page="body" hidden>
+<section id="presetbox"><h2>Presets</h2><div class="line"><select id="preset" aria-label="Slider preset"></select><button class="b" id="pre_del">Delete</button></div><div class="line"><input id="pre_name" type="text" maxlength="60" placeholder="New preset" aria-label="Name for a new preset"><button class="b" id="pre_save">Save</button></div></section>
+<section id="shapebox"><h2>Shape <button class="link" data-reset="shape">Reset</button></h2><div id="shape"></div></section>
+<section id="girlbox"><h2>Body of <button class="link" data-reset="to">Reset</button></h2><div id="girls"></div></section>
+<section id="standbox"><h2>Standing height</h2><select id="stand" aria-label="Standing height"><option value="auto">Automatic</option><option value="bare">Barefoot</option><option value="flat">Shoes</option></select></section>
+<section id="noslide"><p class="hint"></p></section>
+</div>
+<div class="tab" data-page="bones" hidden>
+<section><h2>Motion</h2><select id="mo_pose" aria-label="Pose or move"></select><label class="s" style="margin-top:8px">Amount<input id="mo_amount" type="range" min="10" max="150" value="100"><output></output></label><label class="s">Speed<input id="mo_speed" type="range" min="10" max="200" value="100"><output></output></label><label class="s">Wind<input id="mo_wind" type="range" min="0" max="100" value="0"><output></output></label><label class="p"><input id="mo_shapes" type="checkbox"><span>Collision shapes</span></label><button class="b wide" id="mo_stop" style="margin-top:8px">Stop</button><p class="hint" id="mo_note"></p></section>
+<section id="ch_box"><h2>Chains</h2><div id="ch_list"></div><div class="acts one"><button class="b" id="ch_again">Attach selected</button><button class="b" id="ch_take">Edit automatic chains</button></div></section>
+<section id="swbox" hidden><h2>Dress physics</h2><div id="swlist"></div><select id="swfeel" aria-label="How the dress swings"><option value="light">Light</option><option value="normal">Medium</option><option value="heavy">Heavy</option></select></section>
+<section><h2>Weights <button class="link" id="b_all">All bones</button></h2><p class="now"><b id="b_now"></b></p><input id="b_find" type="search" placeholder="Find a bone" aria-label="Find a bone"><div id="b_list"></div><div class="acts one"><button class="b" id="b_body">Copy from body</button><button class="b" id="b_smooth">Smooth</button></div></section>
+</div>
+<div class="tab" data-page="pics" hidden><div id="texs"></div><input type="file" id="t_file" accept="image/png,image/jpeg,image/webp" hidden></div>
+<div class="tab" data-page="game" hidden>
+<section><h2 id="srcname">Source</h2><div class="acts three" id="srcbox"><button class="b" data-src="game">Game</button><button class="b" data-src="blender">Blender</button><button class="b" data-src="import">Import</button></div><div class="acts"><button class="b" id="blend">Edit in Blender</button><button class="b bad" id="fresh">Discard edits</button></div></section>
+<section id="newsbox" hidden><h2>New outfits</h2><div id="news"></div></section>
+<section><h2>Replacements <button class="link" id="again">Refresh</button></h2><div id="mods"></div></section>
+</div>
+<footer><div class="pair kind" id="how"><button class="b on" data-how="swap">Replace</button><button class="b" data-how="new">New outfit</button></div>
+<div id="wearbox"><label class="f">Girl<select id="wgirl"></select></label><div class="f"><span>Replaces</span><select id="wslot" hidden></select><button class="pick" id="wslot_b" aria-label="Replaces"></button></div></div>
+<div id="newbox" hidden><button id="new_pic" title="Use this view"><img alt="Picture"></button><div><input id="new_name" type="text" maxlength="60" placeholder="Name" aria-label="Name"><label class="f">Girl<select id="new_who"></select></label></div><div class="f" id="new_hairbox"><span>Hair</span><select id="new_hair" hidden></select><button class="pick" id="new_hair_b" aria-label="Hair"></button></div></div>
+<div id="end"><button class="b go" id="put">Install</button><button class="b" id="export">Export</button></div><small id="saved"></small></footer></aside>
+<div id="imp"><div role="dialog" aria-label="Import outfit"><header><b>Import outfit</b><small id="ifile"></small></header><div id="ilist"></div><footer><button class="b" id="icancel">Cancel</button><button class="b go" id="igo">Import</button></footer></div></div>
+<div id="picker"><div role="dialog" aria-label="Pick an outfit"><header><input type="search" id="pk_find" placeholder="Find" aria-label="Find"><button class="b" id="pk_x">Close</button></header><div id="pk_grid"></div></div></div>
+<div id="setup"><div role="dialog" aria-label="Settings"><header><b>Settings</b><button class="b" id="set_x">Close</button></header><div id="set"></div><p id="set_bad" role="alert"></p><small id="ver"></small></div></div>
+<div id="keylist"><div role="dialog" aria-label="Keys"><header><b>Keys</b><button class="b" id="keys_x">Close</button></header><div id="keyrows"></div></div></div>
+<script type="module" src="/app/main.js"></script></html>
